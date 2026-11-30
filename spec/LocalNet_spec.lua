@@ -1,11 +1,15 @@
 local LocalNet = require("LocalNet")
 
 local typeList = {}
+
+--- 假假外设
+---@param type string
 local function makeMockContainer(type)
     typeList[type] = (typeList[type] or 0) + 1
     local result = {}
     result.name = ("%s_%d"):format(type, typeList[type])
     result.type = type
+    ---@cast result a546.VirtualPeripheral
     return result
 end
 
@@ -67,7 +71,7 @@ describe("localNet模块测试", function()
 
     it("尝试从不存在的网络中获取外设应该报错", function()
         local errorNet = LocalNet.make() + 1
-        assert.error(function ()
+        assert.error(function()
             LocalNet.getPeripheral(errorNet)
         end)
     end)
